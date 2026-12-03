@@ -106,6 +106,8 @@ module ForemanOmaha
 
           register_graphql_query_field :omaha_report, 'ForemanOmaha::Types::OmahaReport', :record_field
           register_graphql_query_field :omaha_reports, 'ForemanOmaha::Types::OmahaReport', :collection_field
+
+          Foreman::AccessControl.permission(:view_smart_proxies).actions << 'omaha_smart_proxies/status'
         end
 
         # Extend built in permissions
@@ -130,6 +132,7 @@ module ForemanOmaha
       ::Host::Managed.include(ForemanOmaha::OmahaFacetHostExtensions)
       ::HostsHelper.include(ForemanOmaha::HostsHelperExtensions)
       ::Types::Host.include(ForemanOmaha::Types::HostExtensions)
+      ::ProxyStatus.status_registry.add(ForemanOmaha::ProxyStatus::Omaha)
     rescue StandardError => e
       Rails.logger.warn "ForemanOmaha: skipping engine hook (#{e})"
     end

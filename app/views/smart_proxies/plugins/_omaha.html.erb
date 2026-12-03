@@ -1,0 +1,7 @@
+<div class="row">
+  <h3><%= _('Omaha') %></h3>
+</div>
+<%= show_feature_version('omaha') %>
+<div data-ajax-url="<%= status_omaha_smart_proxy_path(@smart_proxy.id) %>">
+  <%= spinner %>
+</div>

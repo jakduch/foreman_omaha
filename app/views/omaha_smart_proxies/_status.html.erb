@@ -1,0 +1,17 @@
+<% sync_status = details['sync'] || {} %>
+<% tracks = Array(details['tracks']) %>
+
+<div class="row">
+  <div class="col-md-4"><strong><%= _('Last successful sync') %></strong></div>
+  <div class="col-md-8"><%= format_omaha_sync_time(sync_status['last_sync_time']) %></div>
+</div>
+<div class="row">
+  <div class="col-md-4"><strong><%= _('Release channels') %></strong></div>
+  <div class="col-md-8">
+    <% if tracks.any? %>
+      <%= safe_join(tracks.map { |track| content_tag(:div, "#{track['name']}: #{Array(track['architectures']).join(', ')}") }) %>
+    <% else %>
+      <%= _('None') %>
+    <% end %>
+  </div>
+</div>

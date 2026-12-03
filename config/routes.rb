@@ -34,6 +34,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :omaha_smart_proxies, :only => [] do
+    get :status, :on => :member
+  end
+
   constraints(:id => %r{[^/]+}) do
     resources :hosts do
       constraints(:host_id => %r{[^/]+}) do
